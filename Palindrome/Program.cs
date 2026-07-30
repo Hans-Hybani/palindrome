@@ -1,48 +1,35 @@
-﻿// CODE REVIEW
-using System;
+﻿using System;
+using System.IO;
 
 namespace Palindrome
 {
-    // Unusual import within the namespace
-    using System.IO;
-
     public class Program
     {
         public static void Main()
         {
-            int c = 0;
+            const string fileName = "UKACD17.TXT";
 
-            // Here, the entire file is loaded into memory at once,
-            // which could have consequences on a machine with limited memory.
-            // There is also no check to ensure the file actually exists before reading it; the program could crash in such a scenario.
-            string[] l = File.ReadAllLines("UKACD17.TXT");
-            for (int i = 0; i < l.Length; i++)
+            // We're just checking to see if the file exists
+            if (!File.Exists(fileName))
             {
-                string ll = l[i];
-                if (T(ll))
+                Console.WriteLine("File not found.");
+                return;
+            }
+
+            int count = 0;
+
+            // ReadLines reads the file line by line instead of loading it all at once
+            foreach (string word in File.ReadLines(fileName))
+            {
+                if (Palindrome.T(word))
                 {
-                    Console.WriteLine(ll);
-                    c++;
+                    Console.WriteLine(word);
+                    count++;
                 }
             }
 
-            Console.WriteLine("Found {0} palindromes.", c);
-
-            // BIG PROBLEM: This function says that “noon” isn't a palindrome,
-            // even though it clearly is one. The bug stems from the fact that it only
-            // handles the case where there is exactly one character left at the end. But for an even-length word
-            // (like “noon”), when removing letters from both ends, you eventually
-            // end up with an empty string, not a single character—and that case is
-            // not handled, so the result is incorrect.
-            // Result: the program misses all true palindromes of even length.
-            Console.WriteLine(T("noon"));
+            Console.WriteLine("Found {0} palindromes.", count);
             Console.ReadLine();
-        }
-
-        private static bool T(string s)
-        {
-            if (string.IsNullOrWhiteSpace(s)) return false;
-            return s.Length == 1 || (s[0] == s[s.Length - 1] && T(s.Substring(1, s.Length - 2)));
         }
     }
 }
