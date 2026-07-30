@@ -28,3 +28,4 @@
 /Users/hanshybani/Desktop/Palindrome/Palindrome/obj/Debug/net8.0/Palindrome.pdb
 /Users/hanshybani/Desktop/Palindrome/Palindrome/obj/Debug/net8.0/Palindrome.genruntimeconfig.cache
 /Users/hanshybani/Desktop/Palindrome/Palindrome/obj/Debug/net8.0/ref/Palindrome.dll
+/Users/hanshybani/Desktop/Palindrome/Palindrome/obj/Debug/net8.0/Palindrome.sourcelink.json
