@@ -19,7 +19,9 @@ namespace Palindrome
             int count = 0;
 
             // ReadLines reads the file line by line instead of loading it all at once
-            foreach (string word in File.ReadLines(fileName))
+            FileWordSource source = new FileWordSource();
+
+            foreach (string word in source.GetWords(fileName))
             {
                 if (Palindrome.T(word))
                 {
